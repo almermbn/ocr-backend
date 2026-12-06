@@ -1,4 +1,5 @@
-import { IsDateString, IsNumber, IsString, Min } from 'class-validator';
+import { IsDateString, IsEnum, IsNumber, IsString, Min } from 'class-validator';
+import { TipoTorneioEnum } from 'src/enums/app-enums';
 
 export class CriarTorneioDto {
   @IsString()
@@ -19,4 +20,7 @@ export class CriarTorneioDto {
 
   @IsNumber()
   idModalidadeTorneio: number;
+
+  @IsEnum(TipoTorneioEnum)
+  tipo: TipoTorneioEnum;
 }

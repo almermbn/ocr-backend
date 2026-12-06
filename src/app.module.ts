@@ -1,7 +1,10 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { ArsenalModule } from './modules/arsenal/arsenal.module';
 import { AuthModule } from './modules/auth/auth.module';
+import { CamisasModule } from './modules/camisas/camisas.module';
+import { EstatisticasModule } from './modules/estatisticas/estatisticas.module';
 import { JogadoresModule } from './modules/jogadores/jogadores.module';
 import { ParticipantesTorneioModule } from './modules/participantes-torneio/participantes-torneio.module';
 import { PartidasModule } from './modules/partidas/partidas.module';
@@ -42,6 +45,9 @@ const databaseImports =
     TorneiosModule,
     PartidasModule,
     ParticipantesTorneioModule,
+    ArsenalModule,
+    CamisasModule,
+    EstatisticasModule,
   ],
 })
 export class AppModule {}

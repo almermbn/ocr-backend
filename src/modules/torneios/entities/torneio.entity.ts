@@ -8,6 +8,7 @@ import {
   OneToMany,
   PrimaryGeneratedColumn,
 } from 'typeorm';
+import { TipoTorneioEnum } from 'src/enums/app-enums';
 import { ModalidadeTorneio } from './modalidade-torneio.entity';
 
 @Entity('torneios')
@@ -29,6 +30,15 @@ export class Torneio {
 
   @Column('timestamptz', { name: 'data_limite_inscricao' })
   dataLimiteInscricao: Date;
+
+  @Column('varchar', { name: 'tipo', default: TipoTorneioEnum.OFICIAL })
+  tipo: TipoTorneioEnum;
+
+  @Column('int', { name: 'id_criador', nullable: true })
+  idCriador: number | null;
+
+  @Column('boolean', { name: 'finalizado', default: false })
+  finalizado: boolean;
   @OneToMany(() => Partidas, (partida) => partida.torneio, {
     onDelete: 'CASCADE',
   })
