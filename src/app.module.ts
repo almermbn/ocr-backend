@@ -9,6 +9,8 @@ import { JogadoresModule } from './modules/jogadores/jogadores.module';
 import { ParticipantesTorneioModule } from './modules/participantes-torneio/participantes-torneio.module';
 import { PartidasModule } from './modules/partidas/partidas.module';
 import { TorneiosModule } from './modules/torneios/torneios.module';
+import { TrajetoriasModule } from './modules/trajetorias/trajetorias.module';
+import { VersaoAppModule } from './modules/versao-app/versao-app.module';
 import { OcrModule } from './ocr/ocr.module';
 import { OpenaiModule } from './openai/openai.module';
 
@@ -48,6 +50,8 @@ const databaseImports =
     ArsenalModule,
     CamisasModule,
     EstatisticasModule,
+    VersaoAppModule,
+    TrajetoriasModule,
   ],
 })
 export class AppModule {}

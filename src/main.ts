@@ -4,6 +4,8 @@ import { AppModule } from './app.module';
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
+  app.setGlobalPrefix('api');
+
   app.enableCors({
     origin: [
       'http://localhost:5173',
@@ -11,6 +13,7 @@ async function bootstrap() {
       'https://localhost',
       'capacitor://localhost',
       'ionic://localhost',
+      /\.ngrok-free\.dev$/,
     ],
     methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'HEAD', 'OPTIONS'],
   });
